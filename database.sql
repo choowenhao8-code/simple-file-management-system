@@ -1,0 +1,3 @@
+CREATE DATABASE IF NOT EXISTS notes_db;
+
+USE notes_db;

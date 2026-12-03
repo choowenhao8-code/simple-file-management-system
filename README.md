@@ -5,6 +5,14 @@ A full-stack Notes Management System built as part of the Full Stack Web Develop
 
 ## Technology Stack
 
+## Prerequisites
+
+Before running this project, make sure you have installed:
+
+- Java JDK 25
+- Node.js 22.18 or later (or 24.12 or later)
+- MySQL 8
+
 ### Frontend
 - Vue.js 3
 - Vite
@@ -30,7 +38,7 @@ A full-stack Notes Management System built as part of the Full Stack Web Develop
 - Edit existing notes
 - Delete notes
 - Search notes by title or content
-- Display note creation and update dates
+- Display note creation or last updated date
 - Responsive dashboard interface
 - Persistent MySQL storage
 
@@ -38,18 +46,44 @@ A full-stack Notes Management System built as part of the Full Stack Web Develop
 
 - `frontend/` - Vue.js application
 - `backend/` - Spring Boot REST API
+- `database.sql` - SQL script to create the database
 
 ## Database Setup
 
-Create a MySQL database:
+This project uses MySQL 8.
 
-```sql
-CREATE DATABASE notes_db;
-```
+1. Create the Database
 
-Configure the database credentials in:
+Open MySQL Workbench or MySQL Command Line.
 
-`backend/src/main/resources/application.properties`
+Execute the database.sql file located in the project root directory.
+
+Alternatively, execute:
+
+CREATE DATABASE IF NOT EXISTS notes_db;
+
+2. Configure Database Credentials
+
+Open:
+
+backend/src/main/resources/application.properties
+
+The database configuration uses environment variables:
+
+spring.datasource.username=${DB_USERNAME:root}
+spring.datasource.password=${DB_PASSWORD:}
+
+Set your own MySQL credentials before starting the backend.
+
+Windows PowerShell:
+
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD="your_mysql_password"
+
+Replace your_mysql_password with your actual MySQL password.
+
+The notes table will be automatically created and updated by
+Spring Data JPA when the backend starts successfully.
 
 ## Running the Backend
 
@@ -140,4 +174,4 @@ To resolve the port conflict without interrupting another database service.
 
 ## Author
 
-Full Stack Web Developer Intern Pre-Task
+Choo Wen Hao
